@@ -1,0 +1,55 @@
+.ae-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+}
+.ae-overlay {
+  /* animate overlay fade-in */
+  opacity: 0;
+  animation: overlay-fade-in 180ms ease-out forwards;
+}
+
+.ae-modal {
+  width: 520px;
+  max-width: 92%;
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 6px 30px rgba(0,0,0,0.15);
+  /* modal pop-in animation */
+  transform-origin: center center;
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+  animation: modal-pop-in 220ms cubic-bezier(.2,.9,.3,1) forwards;
+}
+.ae-header h3 { margin: 0 0 8px 0; }
+.ae-form { display: grid; gap: 10px; }
+.ae-form label { display: flex; flex-direction: column; font-size: 14px; }
+.ae-form input, .ae-form textarea {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.ae-form textarea { min-height: 80px; resize: vertical; }
+.ae-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+.ae-error { color: #b00020; font-size: 13px; margin-top: 6px; }
+
+@media (max-width: 520px) {
+  .ae-modal { padding: 12px; }
+}
+
+@keyframes overlay-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-pop-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
